@@ -1,10 +1,10 @@
 {
-  "name": "@dokploy/mcp",
-  "version": "0.30.7",
-  "description": "MCP Server for Dokploy API",
+  "name": "dokploy-secure-mcp",
+  "version": "0.1.0",
+  "description": "Unofficial read-only Dokploy version inventory MCP",
   "main": "build/index.js",
   "bin": {
-    "dokploy-mcp": "build/index.js"
+    "dokploy-secure-mcp": "build/index.js"
   },
   "files": [
     "build"
@@ -27,11 +27,12 @@
     "type-check": "tsc --noEmit",
     "clean": "rm -rf build",
     "precommit": "biome check && pnpm run type-check",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:secure": "pnpm run build && node --test secure-tests/policy.mjs secure-tests/mcp.mjs"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Dokploy/mcp.git"
+    "url": "git+https://github.com/RoySpringer/dokploy-secure-mcp.git"
   },
   "keywords": [
     "modelcontextprotocol",
@@ -40,9 +41,9 @@
   ],
   "author": "Henrique Andrade <developer@henriqueandrade.dev>",
   "bugs": {
-    "url": "https://github.com/Dokploy/mcp/issues"
+    "url": "https://github.com/RoySpringer/dokploy-secure-mcp/issues"
   },
-  "homepage": "https://github.com/Dokploy/mcp#readme",
+  "homepage": "https://github.com/RoySpringer/dokploy-secure-mcp#readme",
   "license": "Apache-2.0",
   "type": "module",
   "dependencies": {
@@ -60,5 +61,6 @@
     "tsx": "^4.21.0",
     "typescript": "^5.8.3",
     "vitest": "^4.1.6"
-  }
+  },
+  "private": true
 }
